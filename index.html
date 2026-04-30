@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuenticaja - Interactivo</title>
+    
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #0d1b2a; 
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            color: white;
+        }
+
+        .pantalla {
+            display: none;
+            position: relative;
+            width: 100%;
+            max-width: 500px; 
+            background-color: #1b263b;
+        }
+
+        .pantalla.activa {
+            display: block;
+        }
+
+        .img-fondo {
+            width: 100%;
+            display: block;
+            height: auto;
+        }
+
+        .btn-atras {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            z-index: 100;
+            background-color: rgba(0, 0, 0, 0.6);
+            color: white;
+            border: 2px solid white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-interactivo {
+            position: absolute;
+            cursor: pointer;
+            background-color: rgba(0, 0, 0, 0); 
+            border: none;
+        }
+
+        /* Áreas de navegación específicas */
+        .area-empezar { bottom: 6%; left: 40%; width: 20%; height: 5%; }
+        .area-listo { bottom: 5%; left: 42%; width: 16%; height: 6%; }
+    </style>
+</head>
+<body>
+
+    <div id="p1" class="pantalla activa">
+        <img src="1.png" class="img-fondo">
+        <button class="btn-interactivo area-empezar" onclick="navegar('p2')"></button>
+    </div>
+
+    <div id="p2" class="pantalla">
+        <button class="btn-atras" onclick="navegar('p1')">← Atrás</button>
+        <img src="2.png" class="img-fondo">
+        <button class="btn-interactivo area-listo" onclick="navegar('p3')"></button>
+    </div>
+
+    <div id="p3" class="pantalla">
+        <button class="btn-atras" onclick="navegar('p2')">← Atrás</button>
+        <img src="3.png" class="img-fondo">
+
+        <button class="btn-interactivo" style="top: 10%; left: 10%; width: 18%; height: 8%;" onclick="sonar('bruja')"></button>
+        <button class="btn-interactivo" style="top: 10%; left: 35%; width: 18%; height: 8%;" onclick="sonar('princesa')"></button>
+        <button class="btn-interactivo" style="top: 10%; left: 55%; width: 18%; height: 8%;" onclick="sonar('principe')"></button>
+        <button class="btn-interactivo" style="top: 10%; left: 78%; width: 18%; height: 8%;" onclick="sonar('oso')"></button>
+
+        <button class="btn-interactivo" style="top: 28.7%; left: 13.5%; width: 18%; height: 8%;" onclick="sonar('abeja')"></button>
+        <button class="btn-interactivo" style="top: 27.0%; left: 32.1%; width: 18%; height: 8%;" onclick="sonar('lago')"></button>
+        <button class="btn-interactivo" style="top: 27.6%; left: 55.5%; width: 18%; height: 8%;" onclick="sonar('castillo')"></button>
+        <button class="btn-interactivo" style="top: 27.6%; left: 76.7%; width: 18%; height: 8%;" onclick="sonar('mago')"></button>
+
+        <button class="btn-interactivo" style="top: 39.0%; left: 11.5%; width: 18%; height: 8%;" onclick="sonar('libro')"></button>
+        <button class="btn-interactivo" style="top: 38.7%; left: 36.9%; width: 18%; height: 8%;" onclick="sonar('estrella')"></button>
+        <button class="btn-interactivo" style="top: 39.2%; left: 59.3%; width: 18%; height: 8%;" onclick="sonar('manzana')"></button>
+        <button class="btn-interactivo" style="top: 39.8%; left: 78.9%; width: 18%; height: 8%;" onclick="sonar('casa-hada')"></button>
+
+        <button class="btn-interactivo" style="top: 55.8%; left: 13.7%; width: 18%; height: 8%;" onclick="sonar('diablo')"></button>
+        <button class="btn-interactivo" style="top: 55.7%; left: 38.3%; width: 18%; height: 8%;" onclick="sonar('pirata')"></button>
+        <button class="btn-interactivo" style="top: 55.7%; left: 59.7%; width: 18%; height: 8%;" onclick="sonar('espada')"></button>
+        <button class="btn-interactivo" style="top: 55.7%; left: 79.5%; width: 18%; height: 8%;" onclick="sonar('varita')"></button>
+
+        <button class="btn-interactivo" style="top: 68.4%; left: 14.5%; width: 18%; height: 8%;" onclick="sonar('pastel')"></button>
+        <button class="btn-interactivo" style="top: 66.7%; left: 37.3%; width: 18%; height: 8%;" onclick="sonar('barco')"></button>
+        <button class="btn-interactivo" style="top: 67.7%; left: 59.1%; width: 18%; height: 8%;" onclick="sonar('caldero')"></button>
+        <button class="btn-interactivo" style="top: 67.9%; left: 82.5%; width: 18%; height: 8%;" onclick="sonar('monstruo')"></button>
+
+        <button class="btn-interactivo" style="top: 78.8%; left: 9.3%; width: 18%; height: 8%;" onclick="sonar('casa')"></button>
+        <button class="btn-interactivo" style="top: 79.4%; left: 35.1%; width: 18%; height: 8%;" onclick="sonar('hada')"></button>
+        <button class="btn-interactivo" style="top: 79.0%; left: 55.9%; width: 18%; height: 8%;" onclick="sonar('ogro')"></button>
+        <button class="btn-interactivo" style="top: 78.9%; left: 77.3%; width: 18%; height: 8%;" onclick="sonar('zanahoria')"></button>
+    </div>
+
+    <audio id="audio-bruja" src="Bruja.MP3"></audio>
+    <audio id="audio-princesa" src="Princesa.MP3"></audio>
+    <audio id="audio-principe" src="Principe.MP3"></audio>
+    <audio id="audio-oso" src="Oso.MP3"></audio>
+    <audio id="audio-abeja" src="Abeja.MP3"></audio>
+    <audio id="audio-lago" src="Lago.MP3"></audio>
+    <audio id="audio-castillo" src="Castillo.MP3"></audio>
+    <audio id="audio-mago" src="Mago.MP3"></audio>
+    <audio id="audio-libro" src="Libro.MP3"></audio>
+    <audio id="audio-estrella" src="Estrella.MP3"></audio>
+    <audio id="audio-manzana" src="Manzana.MP3"></audio>
+    <audio id="audio-casa-hada" src="Chada.MP3"></audio>
+    <audio id="audio-diablo" src="Diablo.MP3"></audio>
+    <audio id="audio-pirata" src="Pirata.MP3"></audio>
+    <audio id="audio-espada" src="Espada.MP3"></audio>
+    <audio id="audio-varita" src="Varita.MP3"></audio>
+    <audio id="audio-pastel" src="Pastel.MP3"></audio>
+    <audio id="audio-barco" src="DG.MP3"></audio>
+    <audio id="audio-caldero" src="Caldero.MP3"></audio>
+    <audio id="audio-monstruo" src="Monstruo.MP3"></audio>
+    <audio id="audio-casa" src="Casa.MP3"></audio>
+    <audio id="audio-hada" src="Hada.MP3"></audio>
+    <audio id="audio-ogro" src="Ogro.MP3"></audio>
+    <audio id="audio-zanahoria" src="Zanahoria.MP3"></audio>
+
+    <script>
+        let audioActual = null; // Memoria para el audio sonando
+
+        function navegar(idPantalla) {
+            document.querySelectorAll('.pantalla').forEach(p => p.classList.remove('activa'));
+            document.getElementById(idPantalla).classList.add('activa');
+        }
+
+        function sonar(idPersonaje) {
+            let nuevoAudio = document.getElementById('audio-' + idPersonaje);
+            
+            if (nuevoAudio) {
+                // Si hay un audio anterior, lo detenemos
+                if (audioActual) {
+                    audioActual.pause();
+                    audioActual.currentTime = 0;
+                }
+
+                // Reproducimos el nuevo
+                nuevoAudio.currentTime = 0;
+                nuevoAudio.play();
+
+                // Actualizamos la memoria
+                audioActual = nuevoAudio;
+            } else {
+                console.error("No se encontró el audio: audio-" + idPersonaje);
+            }
+        }
+    </script>
+</body>
+</html>
